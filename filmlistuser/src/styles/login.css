@@ -1,0 +1,123 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.login-page{
+    height:100vh;
+    background-image:
+    url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963d");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+}
+
+.login-card{
+    position:relative;
+    z-index:10;
+    width:420px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.brand{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.brand h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.brand p{
+    color:#ccc;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.12);
+    color:white;
+    font-size:16px;
+}
+
+.input-group input::placeholder{
+    color:#ddd;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(
+        90deg,
+        #ff416c,
+        #ff4b2b
+    );
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+}
+
+.divider{
+    text-align:center;
+    color:white;
+    margin:25px 0;
+}
+
+.social-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.google-btn,
+.github-btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.register{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+}
+
+.register a{
+    color:#ff4b2b;
+    text-decoration:none;
+    font-weight:bold;
+}
