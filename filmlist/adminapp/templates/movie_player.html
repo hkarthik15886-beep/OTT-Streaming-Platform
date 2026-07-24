@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Movie Player
+{% endblock %}
+
+{% block page_title %}
+🎬 Movie Player
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.player-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0px 5px 20px rgba(0,0,0,.1);
+}
+
+.player-header{
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    padding:25px;
+}
+
+.player-content{
+    padding:30px;
+}
+
+.movie-poster{
+    width:220px;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0px 4px 15px rgba(0,0,0,.2);
+}
+
+.description-box{
+    background:#f8f9fa;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.loading-text{
+    color:red;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+#videoSection{
+    display:none;
+    margin-top:20px;
+}
+
+video{
+    width:100%;
+    border-radius:10px;
+}
+
+</style>
+
+<div class="player-card">
+
+    <div class="player-header">
+
+        <h2>🎬 Now Playing</h2>
+
+        <p class="mb-0">
+
+            Please wait while your movie starts...
+
+        </p>
+
+    </div>
+
+    <div class="player-content">
+
+        <div class="row">
+
+            <!-- Poster -->
+
+            <div class="col-md-4 text-center">
+
+                {% if movie.thumbnail %}
+
+                    <img
+                        src="{{ movie.thumbnail.url }}"
+                        class="movie-poster">
+
+                {% else %}
+
+                    <img
+                        src="https://via.placeholder.com/220x300?text=No+Poster"
+                        class="movie-poster">
+
+                {% endif %}
+
+            </div>
+
+            <!-- Details -->
+
+            <div class="col-md-8">
+
+                <h3>
+
+                    {{ movie.title }}
+
+                </h3>
+
+                <span class="badge bg-primary">
+
+                    {{ movie.category }}
+
+                </span>
+
+                <!-- Description -->
+
+                <div id="descriptionSection">
+
+                    <h4 class="mt-4">
+
+                        About Movie
+
+                    </h4>
+
+                    <div class="description-box">
+
+                        {{ movie.description }}
+
+                    </div>
+
+                    <p class="loading-text">
+
+                        🎬 Movie will start in 5 seconds...
+
+                    </p>
+
+                </div>
+
+                <!-- Video -->
+
+                <div id="videoSection">
+
+                    {% if movie.video_file %}
+
+                    <video
+                        id="moviePlayer"
+                        controls>
+
+                        <source
+                            src="{{ movie.video_file.url }}"
+                            type="video/mp4">
+
+                        Your browser does not support the video tag.
+
+                    </video>
+
+                    {% else %}
+
+                    <div class="alert alert-danger">
+
+                        No video uploaded.
+
+                    </div>
+
+                    {% endif %}
+
+                    <br><br>
+
+                    <a
+                        href="{% url 'moviesreport' %}"
+                        class="btn btn-secondary">
+
+                        ← Back to Movies
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+    setTimeout(function(){
+
+        document.getElementById("descriptionSection").style.display = "none";
+
+        document.getElementById("videoSection").style.display = "block";
+
+    },5000);
+
+}
+
+</script>
+
+{% endblock %}

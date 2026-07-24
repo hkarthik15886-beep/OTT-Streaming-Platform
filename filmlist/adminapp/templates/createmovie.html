@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Movie
+{% endblock %}
+
+{% block page_title %}
+🎬 Create Movie
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            margin-top: 50px;
+            max-width: 700px;
+        }
+
+        .card {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-save {
+            width: 100%;
+        }
+    </style>
+
+
+<div class="container">
+
+    <div class="card">
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>🎬 Create New Movie</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Movie Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    placeholder="Enter movie title"
+                    required>
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Description
+
+                </label>
+
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Enter movie description"
+                    required></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Category
+
+                </label>
+
+                <select
+                    name="category"
+                    class="form-select">
+
+                    <option value="">Select Category</option>
+
+                    <option>Action</option>
+
+                    <option>Comedy</option>
+
+                    <option>Drama</option>
+
+                    <option>Thriller</option>
+
+                    <option>Romance</option>
+
+                    <option>Horror</option>
+
+                    <option>Sci-Fi</option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Thumbnail Image
+
+                </label>
+
+                <input
+                    type="file"
+                    name="thumbnail"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Movie File
+
+                </label>
+
+                <input
+                    type="file"
+                    name="video_file"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-danger">
+
+                Save Movie
+
+            </button>
+
+            <a href="{% url 'moviesreport' %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Movie
+{% endblock %}
+
+{% block page_title %}
+🎬 Create Movie
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        body{
+            background:#eef2f7;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        .edit-container{
+            margin-top:40px;
+            margin-bottom:40px;
+        }
+
+        .edit-card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0px 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .header{
+            background:linear-gradient(135deg,#141e30,#243b55);
+            color:white;
+            padding:25px;
+        }
+
+        .header h2{
+            margin:0;
+        }
+
+        .content{
+            padding:30px;
+        }
+
+        .poster-section{
+            text-align:center;
+            border-right:1px solid #eee;
+        }
+
+        .movie-poster{
+            width:220px;
+            height:300px;
+            object-fit:cover;
+            border-radius:15px;
+            box-shadow:0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .poster-title{
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        .form-control,
+        .form-select{
+            border-radius:10px;
+            padding:12px;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .btn-update{
+            background:#0d6efd;
+            color:white;
+            font-weight:bold;
+            padding:10px 25px;
+        }
+
+        .btn-cancel{
+            background:#6c757d;
+            color:white;
+            font-weight:bold;
+            padding:10px 25px;
+        }
+
+        .section-title{
+            margin-bottom:20px;
+            font-weight:bold;
+            color:#243b55;
+        }
+
+        .btn-cancel{
+            background:#6c757d;
+        }
+    </style>
+
+<div class="container edit-container">
+
+    <div class="edit-card">
+        
+
+        <div class="header">
+            <h2>🎬 Edit Movie</h2>
+            <p class="mb-0">
+                Update movie details and media files
+            </p>
+        </div>
+
+        <div class="content">
+
+            <div class="row">
+
+                <!-- Poster Preview -->
+                <div class="col-md-4 poster-section">
+
+                    {% if movie.thumbnail %}
+
+
+                <img
+                id="posterPreview"
+                src="{{ movie.thumbnail.url }}"
+                class="movie-poster">
+
+                {% else %}
+
+                <img
+                id="posterPreview"
+                src="https://via.placeholder.com/220x300?text=No+Image"
+                class="movie-poster">
+
+                {% endif %}
+
+
+
+                <img
+                src="https://via.placeholder.com/220x300?text=No+Image"
+                class="movie-poster"
+                alt="Movie Poster">
+                {% if movie.thumbnail %}
+
+                <p class="text-success mt-2">
+
+                    Current Thumbnail Available
+
+                </p>
+
+                {% else %}
+
+                <p class="text-danger mt-2">
+
+                    No Thumbnail Uploaded
+
+                </p>
+
+                {% endif %}
+
+
+
+                   <div class="poster-title">
+
+                     {{ movie.title }}
+
+                     
+
+                    </div>
+
+                </div>
+
+
+                
+
+                <!-- Form -->
+                <div class="col-md-8">
+
+                    <h4 class="section-title">
+                        Movie Information
+                    </h4>
+
+                        <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+                    
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Movie Title
+                            </label>
+
+                            <input
+                            type="text"
+                            name="title"
+                            class="form-control"
+                            value="{{ movie.title }}"
+                            required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Category
+                            </label>
+
+                            <select
+                                name="category"
+                                class="form-select">
+
+                            <option value="Action"
+                                {% if movie.category == "Action" %}selected{% endif %}>
+                                Action
+                            </option>
+
+                            <option value="Thriller"
+                                {% if movie.category == "Thriller" %}selected{% endif %}>
+                                Thriller
+                            </option>
+
+                            <option value="Comedy"
+                                {% if movie.category == "Comedy" %}selected{% endif %}>
+                                Comedy
+                            </option>
+
+                            <option value="Drama"
+                                {% if movie.category == "Drama" %}selected{% endif %}>
+                                Drama
+                            </option>
+
+                            </select>
+
+                            
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                About Movie
+                            </label>
+
+                            <textarea
+                                name="description"
+                                rows="5"
+                                class="form-control">{{ movie.description }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Change Thumbnail
+                            </label>
+
+                           <input
+                            type="file"
+                            name="thumbnail"
+                            class="form-control"
+                            accept="image/*"
+                            onchange="previewPoster(event)">
+
+                        {% if movie.thumbnail %}
+
+                        <small class="text-success">
+
+                                Current:
+                        {{ movie.thumbnail.name }}
+
+                        </small>
+
+                        {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Change Video File
+                            </label>
+
+                            <input
+                            type="file"
+                            name="video_file"
+                            accept="video/*"
+                            class="form-control">
+
+                            {% if movie.video_file %}
+
+                            <small class="text-success">
+
+                            Current:
+                            {{ movie.video_file.name|cut:"videos/" }}
+
+                            </small>
+
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a
+                            href="{% url 'moviesreport' %}"
+                            class="btn btn-cancel">
+
+                                Cancel
+
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-update">
+                                💾 Update Movie
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function previewPoster(event){
+
+    const image=document.getElementById("posterPreview");
+
+    image.src=URL.createObjectURL(event.target.files[0]);
+
+}
+
+</script>
+{% endblock %}
+</body>
+</html>
